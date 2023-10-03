@@ -323,6 +323,9 @@ uintptr_t LuaVM::HookSetLoadingState(uintptr_t aThis, int aState)
 
 bool LuaVM::HookTranslateBytecode(uintptr_t aBinder, uintptr_t aData)
 {
+    // Delay our lua hook until later, to ensure that Mod Organizer's VFS is hooked up.
+    CET::Get().GetVM().Initialize();
+
     const auto ret = s_vm->m_realTranslateBytecode(aBinder, aData);
 
     if (ret)
