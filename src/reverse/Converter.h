@@ -199,12 +199,14 @@ struct ClassConverter : LuaRED<ClassReference, "ClassReference">
         {
             result.value = aObject.as<ClassReference*>()->GetHandle();
         }
+        else if (aObject == sol::nil)
+        {
+            // An empty struct in the allocator's memory. The caller destroys what it holds.
+            if (!static_cast<RED4ext::CClass*>(apRtti)->flags.isAbstract)
+                result.value = RTTIHelper::Get().NewPlaceholder(apRtti, apAllocator);
+        }
         // Disabled until new allocator is implemented
         // Current implementation can leak
-        // else if (aObject == sol::nil)
-        // {
-        //     result.value = RTTIHelper::Get().NewInstance(apRtti, sol::nullopt, apAllocator);
-        // }
         // else if (aObject.get_type() == sol::type::table)
         //{
         //    // The implicit table to instance conversion `Game.FindEntityByID({ hash = 1 })` has potential issue:

@@ -901,7 +901,8 @@ RED4ext::CStackType Scripting::ToRED(sol::object aObject, RED4ext::CBaseRTTIType
                         pArrayType->Resize(pMemory, static_cast<uint32_t>(tbl.size()));
                         for (uint32_t i = 1; i <= tbl.size(); ++i)
                         {
-                            RED4ext::CStackType data = ToRED(tbl.get<sol::object>(i), pArrayInnerType, apAllocator);
+                            const auto element = tbl.get<sol::object>(i);
+                            RED4ext::CStackType data = ToRED(element, pArrayInnerType, apAllocator);
 
                             // Break on first incompatible element
                             if (!data.value)
@@ -914,7 +915,7 @@ RED4ext::CStackType Scripting::ToRED(sol::object aObject, RED4ext::CBaseRTTIType
                             const auto pElement = pArrayType->GetElement(pMemory, i - 1);
                             pArrayInnerType->Assign(pElement, data.value);
 
-                            DestructRED(data, false);
+                            DestructRED(data, element == sol::nil);
                         }
                     }
                 }
@@ -924,19 +925,16 @@ RED4ext::CStackType Scripting::ToRED(sol::object aObject, RED4ext::CBaseRTTIType
         }
         else if (apRttiType->GetType() == RED4ext::ERTTIType::ScriptReference)
         {
-            if (hasData)
-            {
-                auto* pInnerType = static_cast<RED4ext::CRTTIScriptReferenceType*>(apRttiType)->innerType;
-                const RED4ext::CStackType innerValue = ToRED(aObject, pInnerType, apAllocator);
+            auto* pInnerType = static_cast<RED4ext::CRTTIScriptReferenceType*>(apRttiType)->innerType;
+            const RED4ext::CStackType innerValue = ToRED(aObject, pInnerType, apAllocator);
 
-                if (innerValue.value)
-                {
-                    auto* pScriptRef = apAllocator->New<RED4ext::ScriptRef<void>>();
-                    pScriptRef->innerType = innerValue.type;
-                    pScriptRef->ref = innerValue.value;
-                    pScriptRef->hash = apRttiType->GetName();
-                    result.value = pScriptRef;
-                }
+            if (innerValue.value)
+            {
+                auto* pScriptRef = apAllocator->New<RED4ext::ScriptRef<void>>();
+                pScriptRef->innerType = innerValue.type;
+                pScriptRef->ref = innerValue.value;
+                pScriptRef->hash = apRttiType->GetName();
+                result.value = pScriptRef;
             }
         }
         else if (apRttiType->GetType() == RED4ext::ERTTIType::ResourceAsyncReference || apRttiType == s_resRefType)
@@ -1006,8 +1004,12 @@ void Scripting::ToRED(sol::object aObject, RED4ext::CStackType& aRet)
     static thread_local TiltedPhoques::ScratchAllocator s_scratchMemory(1 << 14);
 
     auto result = ToRED(aObject, aRet.type, &s_scratchMemory);
-    aRet.type->Assign(aRet.value, result.value);
-    DestructRED(result, false);
+
+    // There's no value when it doesn't fit the type, and the game would copy it from a null pointer.
+    if (result.value)
+        aRet.type->Assign(aRet.value, result.value);
+
+    DestructRED(result, aObject == sol::nil);
 
     s_scratchMemory.Reset();
 }

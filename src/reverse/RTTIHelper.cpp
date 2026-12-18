@@ -686,6 +686,7 @@ sol::variadic_results RTTIHelper::ExecuteFunction(
             {
                 sol::object argValue = aLuaArgs[aLuaArgOffset];
                 callArgs[callArgOffset] = Scripting::ToRED(argValue, cpParam->type, &s_scratchMemory);
+                ownedArgs[callArgOffset] = argValue == sol::nil;
             }
 
             // Create a placeholder if value is incompatible or omitted
@@ -703,6 +704,7 @@ sol::variadic_results RTTIHelper::ExecuteFunction(
         {
             sol::object argValue = aLuaArgs[aLuaArgOffset];
             callArgs[callArgOffset] = Scripting::ToRED(argValue, cpParam->type, &s_scratchMemory);
+            ownedArgs[callArgOffset] = argValue == sol::nil;
             ++aLuaArgOffset;
         }
 
@@ -978,7 +980,7 @@ void RTTIHelper::SetProperty(RED4ext::CClass* apClass, RED4ext::ScriptInstance a
     {
         pProp->SetValue<RED4ext::ScriptInstance>(apHandle, stackType.value);
 
-        Scripting::DestructRED(stackType, false);
+        Scripting::DestructRED(stackType, aPropValue == sol::nil);
         aSuccess = true;
     }
 }
