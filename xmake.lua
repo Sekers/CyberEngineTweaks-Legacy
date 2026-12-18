@@ -83,9 +83,10 @@ target("cyber_engine_tweaks")
 
         os.rm("package/*")
 
+        -- The names for game 1.63, from WolvenKit 8.10.0: the same files as in the official 1.25.2. Its main branch has game 2.x's.
         os.mkdir("package/bin/x64/plugins/cyber_engine_tweaks/tweakdb")
-        http.download("https://github.com/WolvenKit/WolvenKit/raw/main/WolvenKit.Common/Resources/usedhashes.kark", "package/bin/x64/plugins/cyber_engine_tweaks/tweakdb/usedhashes.kark")
-        http.download("https://github.com/WolvenKit/WolvenKit/raw/main/WolvenKit.Common/Resources/tweakdbstr.kark", "package/bin/x64/plugins/cyber_engine_tweaks/tweakdb/tweakdbstr.kark")
+        http.download("https://github.com/WolvenKit/WolvenKit/raw/309ee322c13345b1c8a2afb5d3069999f224a75d/WolvenKit.Common/Resources/usedhashes.kark", "package/bin/x64/plugins/cyber_engine_tweaks/tweakdb/usedhashes.kark")
+        http.download("https://github.com/WolvenKit/WolvenKit/raw/309ee322c13345b1c8a2afb5d3069999f224a75d/WolvenKit.Common/Resources/tweakdbstr.kark", "package/bin/x64/plugins/cyber_engine_tweaks/tweakdb/tweakdbstr.kark")
 
         os.mkdir("package/bin/x64/plugins/cyber_engine_tweaks/scripts")
         os.cp("scripts/*", "package/bin/x64/plugins/cyber_engine_tweaks/scripts")
