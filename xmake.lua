@@ -59,7 +59,8 @@ add_requires("xbyak 7.06")
 add_requires("stb 2026.03.18")
 add_requires("sol2 3.5.0", { configs = { includes_lua = false } })
 add_requires("openrestry-luajit v2.1-20230119", { configs = { gc64 = true } })
--- mimalloc 3.5.0 to 3.5.4 leave out mi_malloc_size, which TiltedCore calls. 3.6.0 has it again.
+-- mimalloc 3.4.4 to 3.5.4 leave out mi_malloc_size, which TiltedCore calls, unless mimalloc
+-- overrides malloc. 3.6.0 has it again.
 add_requireconfs("tiltedcore.mimalloc", { version = "3.6.1", override = true, configs = { rltgenrandom = true } })
 
 local imguiUserConfig = path.absolute("src/imgui_impl/imgui_user_config.h")
