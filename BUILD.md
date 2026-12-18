@@ -11,7 +11,7 @@ Building instructions for the plugin.
 
 ### Build
 1. Navigate to the repository using a command prompt.
-2. Check out the correct branch/tag if you're not working against master
+2. Check out the correct branch/tag if you're not working against `main`
 3. Run `git submodule update --init` to pull in vendored dependencies
 4. Run `xmake -y` (add `-v` for verbose output)
 

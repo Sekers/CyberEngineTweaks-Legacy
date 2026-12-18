@@ -1,17 +1,12 @@
 # Cyber Engine Tweaks
 
-> **Unofficial community version for Cyberpunk 2077 1.63 Hotfix 1.** It's the official Cyber Engine Tweaks 1.25.2, the last release for that game version, with later official fixes ported back. The official project doesn't support it, so please don't report problems with it there. For any newer game version, use the [official releases](https://github.com/maximegmd/CyberEngineTweaks/releases).
+> **Unofficial community version for Cyberpunk 2077 1.63 Hotfix 1, the game's final [Legacy version](https://cyberpunk2077legacy.miraheze.org/wiki/Main_Page).** It's the official [Cyber Engine Tweaks](https://github.com/maximegmd/CyberEngineTweaks) 1.25.2, the last release for that game version, with later official fixes ported back. The official project doesn't support it, so please don't report problems with it there: use this repository's [issues](https://github.com/Sekers/CyberEngineTweaks-Legacy/issues). For any newer game version, use the [official releases](https://github.com/maximegmd/CyberEngineTweaks/releases). For playing and modding the Legacy version, see the [Cyberpunk 2077 Legacy (Patch 1.63) Wiki](https://cyberpunk2077legacy.miraheze.org/wiki/Main_Page).
 
-[![Patreon](https://img.shields.io/badge/Patreon-donate-purple.svg)](https://www.patreon.com/tiltedphoques) [![GPLv3 license](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0) [![Discord](https://img.shields.io/discord/717692382849663036.svg?label=&logo=discord&logoColor=ffffff&color=7389D8&labelColor=6A7EC2)](https://discord.gg/Epkq79kd96)
-
-* Bitcoin: bc1q0neujk5e8v8sc3934ajn8z8zav7hl6557fjj54
-* Bitcoin Cash: qps5ze9p8fxmu4rszyxwy3g0ctlmrhvc3uqq0fzsnl
-* Dogecoin: DMoReR33D87D6rYeUkyQb2BsEHJTqfBFva
-* Ethereum: 0x7Cd23BE1C507Da85ABF0B05c7A3C03e6d3d0233B
+[![GPLv3 license](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
 ## What's this?
 
-**Cyber Engine Tweaks** is a framework giving modders a way to script mods using [Lua](https://www.lua.org/) with access to all the internal scripting features. It also comes with a [Dear ImGui](https://github.com/ocornut/imgui/tree/v1.82) to provide GUI for different mods you are using, along with console and TweakDB editor for more advanced usage. It also adds some patches for quality of life, all of which can be enabled/disabled through the settings menu or config files (requires game restart to apply).
+**Cyber Engine Tweaks** is a framework giving modders a way to script mods using [Lua](https://www.lua.org/) with access to all the internal scripting features. It also comes with a [Dear ImGui](https://github.com/ocornut/imgui/tree/v1.88) to provide GUI for different mods you are using, along with console and TweakDB editor for more advanced usage. It also adds some patches for quality of life, all of which can be enabled/disabled through the settings menu or config files (requires game restart to apply).
 
 This version works with game version 1.63 Hotfix 1 only.
 
@@ -48,20 +43,6 @@ Made in December 2026. Each fix ported back from a later official version is its
 | Enable ImGui Assertions | Enables all ImGui assertions (use this option to check mods for errors before shipping!) |
 | Debug Menu | Enables the debug menus in game |
 | Dump Game Options | Dumps all game options into main log file |
-
-## Usage and configuration
-
-[Read the wiki](https://wiki.redmodding.org/cyber-engine-tweaks/)
-
-[Official mod examples](https://github.com/WolvenKit/cet-examples)
-
-[Usage with Proton](https://wiki.redmodding.org/cyber-engine-tweaks/getting-started/installing/untitled)
-
-## Contributing
-
-If you wish to contribute to the main repo, try to follow the coding style in the code, otherwise not much to say, don't use code that is not yours unless the license is compatible with the GPLv3.
-
-As for the wiki, please ask on discord for write permissions.
 
 ## License
 
