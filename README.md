@@ -1,5 +1,7 @@
 # Cyber Engine Tweaks
 
+> **Unofficial community version for Cyberpunk 2077 1.63 Hotfix 1.** It's the official Cyber Engine Tweaks 1.25.2, the last release for that game version, with later official fixes ported back. The official project doesn't support it, so please don't report problems with it there. For any newer game version, use the [official releases](https://github.com/maximegmd/CyberEngineTweaks/releases).
+
 [![Patreon](https://img.shields.io/badge/Patreon-donate-purple.svg)](https://www.patreon.com/tiltedphoques) [![GPLv3 license](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0) [![Discord](https://img.shields.io/discord/717692382849663036.svg?label=&logo=discord&logoColor=ffffff&color=7389D8&labelColor=6A7EC2)](https://discord.gg/Epkq79kd96)
 
 * Bitcoin: bc1q0neujk5e8v8sc3934ajn8z8zav7hl6557fjj54
@@ -11,7 +13,18 @@
 
 **Cyber Engine Tweaks** is a framework giving modders a way to script mods using [Lua](https://www.lua.org/) with access to all the internal scripting features. It also comes with a [Dear ImGui](https://github.com/ocornut/imgui/tree/v1.82) to provide GUI for different mods you are using, along with console and TweakDB editor for more advanced usage. It also adds some patches for quality of life, all of which can be enabled/disabled through the settings menu or config files (requires game restart to apply).
 
-Current version works with 1.61 game version.
+This version works with game version 1.63 Hotfix 1 only.
+
+### Changes from the official 1.25.2
+
+Made in December 2026. Each fix ported back from a later official version is its own commit, with its original author; `git log v1.25.2..` lists them all.
+
+- Mods' files work when Cyber Engine Tweaks runs through Mod Organizer 2.
+- Fixes for crashes and hangs: adding a hook while the game runs, calling the original function from an override, damaged settings files, making abstract classes, `NewProxy`, and `TweakDBID`.
+- Less memory lost when passing game data to and from mods.
+- Overlay fixes: crashes beside other overlays, finding the game's window, and mods that load more than a few textures.
+- Mods' databases can't load outside code or open other database files.
+- Clearer error messages from mods, and smaller fixes.
 
 ### Current patches
 
