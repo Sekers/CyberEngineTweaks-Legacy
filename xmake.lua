@@ -42,17 +42,25 @@ set_runtimes(vsRuntime);
 
 add_requireconfs("*", { configs = { debug = is_mode("debug"), lto = not is_mode("debug"), shared = false, vs_runtime = vsRuntime } })
 
+-- Each library is pinned to its newest release without a bug that gets in our way, and moved on
+-- deliberately, with a test in game 1.63. ImGui and spdlog stay as 1.25.2 has them: mods call ImGui
+-- directly, and the official versions since 1.25.2 keep spdlog 1.11.0 too. xmake-requires.lock pins
+-- what these libraries use in turn.
+set_policy("package.requires_lock", true)
+
 add_requires("spdlog 1.11.0")
-add_requires("nlohmann_json")
-add_requires("hopscotch-map")
-add_requires("minhook")
-add_requires("mem")
-add_requires("tiltedcore 0.2.7")
-add_requires("sqlite3")
-add_requires("xbyak")
-add_requires("stb")
-add_requires("sol2", { configs = { includes_lua = false } })
-add_requires("openrestry-luajit", { configs = { gc64 = true } })
+add_requires("nlohmann_json 3.12.0")
+add_requires("hopscotch-map 2.4.0")
+add_requires("minhook 1.3.4")
+add_requires("mem 1.0.0")
+add_requires("tiltedcore 0.2.9")
+add_requires("sqlite3 3.55.0+0")
+add_requires("xbyak 7.06")
+add_requires("stb 2026.03.18")
+add_requires("sol2 3.5.0", { configs = { includes_lua = false } })
+add_requires("openrestry-luajit v2.1-20230119", { configs = { gc64 = true } })
+-- mimalloc 3.5.0 to 3.5.4 leave out mi_malloc_size, which TiltedCore calls. 3.6.0 has it again.
+add_requireconfs("tiltedcore.mimalloc", { version = "3.6.1", override = true, configs = { rltgenrandom = true } })
 
 local imguiUserConfig = path.absolute("src/imgui_impl/imgui_user_config.h")
 add_requires("imgui v1.88-docking", { configs = { wchar32 = true, freetype = true, user_config = imguiUserConfig } })
