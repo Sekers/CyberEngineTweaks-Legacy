@@ -12,6 +12,18 @@ them.
 This repository, `CyberEngineTweaks-Legacy`, is unofficial. Its `main` is the official CET 1.25.2,
 the last release for that game version, with later official fixes ported back.
 
+## Where things are
+
+| Path | What it holds |
+| --- | --- |
+| `src/` | CET's code |
+| `scripts/`, `fonts/` | Shipped beside CET: Lua libraries for mods, and the overlay's fonts |
+| `vendor/` | The community RED4ext.SDK, as a submodule, and the ASI loader shipped beside CET |
+| `docs/decisions/` | One record per decision: what, why, and the options set aside ([README](docs/decisions/README.md)) |
+| `docs/research/` | What was checked about game 1.63, its tools, the libraries, and the ported fixes ([README](docs/research/README.md)) |
+| `docs/development/` | How to test in game 1.63 ([README](docs/development/README.md)) |
+| `tests/probes/` | Probe mods for the in-game checks, run by hand, never built or shipped ([README](tests/probes/README.md)) |
+
 ## Branches and tags
 
 | Name | What it is |
@@ -57,7 +69,8 @@ the last release for that game version, with later official fixes ported back.
 - `xmake.lua` takes `usedhashes.kark` and `tweakdbstr.kark` from WolvenKit 8.10.0, the same files as
   in the official 1.25.2. Newer ones are for game 2.x.
 - A build that passes says nothing about the game. Say plainly what was tried in game 1.63, and what
-  wasn't.
+  wasn't. Test in game as [Testing in game 1.63](docs/development/testing-in-game.md) says, and
+  record the results in `docs/research/`.
 
 ## Libraries
 
@@ -83,6 +96,11 @@ the last release for that game version, with later official fixes ported back.
 
 ## Rules
 
+- Read a decision's record in `docs/decisions/` before changing what it covers, and record each new
+  decision there, as its [README](docs/decisions/README.md) says. A decision the owner hasn't
+  answered is marked "proposed", and nothing builds on it until they do.
+- Findings about game 1.63, its tools, the libraries, and the ported fixes go in `docs/research/`,
+  labeled with how they're known, as its [README](docs/research/README.md) says.
 - Commit, push, tag, or publish a release only when the owner says so, for that commit or release.
 - Always call this version unofficial, and never send its problems to the official project.
 - No personal data in public files: for local paths, use placeholders such as `<game folder>`.
