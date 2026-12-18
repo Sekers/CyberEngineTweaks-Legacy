@@ -39,7 +39,9 @@ release for that game version, with later official fixes ported back.
   - **What it calls in the game.** Addresses, and functions found by hash, are for game 2.x.
 - Leave out new features, and anything that changes how existing 1.63 mods look or behave, unless
   the owner asks for it.
-- Keep `vendor/RED4ext.SDK` at `046877f9`, its version for game 1.63 Hotfix 1.
+- Keep `vendor/RED4ext.SDK` on the community version of the SDK for game 1.63 Hotfix 1: the branch
+  `game-1.63-hf1-community` of the owner's fork, which is upstream's `046877f9` with fixes ported
+  back. Fix the SDK there, not in this repository.
 - Add each change that players or mod authors can notice to the list in [README.md](README.md).
 
 ## Building and checking
