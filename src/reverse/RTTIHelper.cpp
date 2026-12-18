@@ -724,9 +724,8 @@ sol::variadic_results RTTIHelper::ExecuteFunction(
 
     if (hasReturnType)
     {
-        result.value = s_scratchMemory.Allocate(apFunc->returnType->type->GetSize());
         result.type = apFunc->returnType->type;
-        result.type->Construct(result.value);
+        result.value = NewPlaceholder(result.type, &s_scratchMemory);
     }
 
     const auto success = ExecuteFunction(apFunc, apContext, callArgs, result);
