@@ -463,6 +463,7 @@ void LuaSandbox::InitializeIOForSandbox(Sandbox& aSandbox, const sol::state& acp
             }
             catch (std::exception& e)
             {
+                m_modules.erase(cKey);
                 current_path(previousCurrentPath);
 
                 auto logger = cSBEnv["__logger"].get<std::shared_ptr<spdlog::logger>>();
@@ -481,6 +482,7 @@ void LuaSandbox::InitializeIOForSandbox(Sandbox& aSandbox, const sol::state& acp
                 return std::make_tuple(resultObj, sol::nil);
             }
 
+            m_modules.erase(cKey);
             current_path(previousCurrentPath);
 
             sol::error err = result;
