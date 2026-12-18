@@ -115,13 +115,13 @@
             },
             version = "v3.5.0"
         },
-        ["spdlog 1.11.0#f56260b5"] = {
+        ["spdlog 1.17.0#f56260b5"] = {
             repo = {
                 branch = "master",
                 commit = "4579330057c6b2fbaf03aec624a0ddac04e5f2ae",
                 url = "https://gitlab.com/tboox/xmake-repo.git"
             },
-            version = "v1.11.0"
+            version = "v1.17.0"
         },
         ["sqlite3 3.55.0+0#f56260b5"] = {
             repo = {

@@ -43,12 +43,12 @@ set_runtimes(vsRuntime);
 add_requireconfs("*", { configs = { debug = is_mode("debug"), lto = not is_mode("debug"), shared = false, vs_runtime = vsRuntime } })
 
 -- Each library is pinned to its newest release without a bug that gets in our way, and moved on
--- deliberately, with a test in game 1.63. ImGui and spdlog stay as 1.25.2 has them: mods call ImGui
--- directly, and the official versions since 1.25.2 keep spdlog 1.11.0 too. xmake-requires.lock pins
--- what these libraries use in turn.
+-- deliberately, with a test in game 1.63. ImGui stays at 1.88, as 1.25.2 has it: mods call it
+-- through CET's Lua bindings, and newer releases change functions they call. xmake-requires.lock
+-- pins what these libraries use in turn.
 set_policy("package.requires_lock", true)
 
-add_requires("spdlog 1.11.0")
+add_requires("spdlog 1.17.0")
 add_requires("nlohmann_json 3.12.0")
 add_requires("hopscotch-map 2.4.0")
 add_requires("minhook 1.3.4")
