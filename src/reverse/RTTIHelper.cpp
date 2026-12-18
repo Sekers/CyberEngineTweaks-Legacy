@@ -870,6 +870,9 @@ sol::object RTTIHelper::NewInstance(RED4ext::CBaseRTTIType* apType, sol::optiona
     result.type = apType;
     result.value = NewInstance(apType, sol::nullopt, &allocator);
 
+    if (!result.value)
+        return sol::nil;
+
     auto lockedState = m_lua.Lock();
     auto instance = Scripting::ToLua(lockedState, result);
 
@@ -900,6 +903,9 @@ sol::object RTTIHelper::NewHandle(RED4ext::CBaseRTTIType* apType, sol::optional<
     RED4ext::CStackType result;
     result.type = apType;
     result.value = NewInstance(apType, sol::nullopt, &allocator);
+
+    if (!result.value)
+        return sol::nil;
 
     // Wrap ISerializable descendants in Handle
     if (apType->GetType() == RED4ext::ERTTIType::Class)
