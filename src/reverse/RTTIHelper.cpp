@@ -817,6 +817,14 @@ RED4ext::ScriptInstance RTTIHelper::NewPlaceholder(RED4ext::CBaseRTTIType* apTyp
     return pMemory;
 }
 
+// Frees the memory CreateInstance() made for a struct, after DestructRED() destroyed what it held. A handle frees its own.
+void RTTIHelper::FreeNewStruct(const RED4ext::CStackType& aStackType) const
+{
+    // Every class allocates from the allocator GetAllocator() returns, script classes included, and ToLua() has made its own copy.
+    if (aStackType.value && aStackType.type->GetType() == RED4ext::ERTTIType::Class)
+        aStackType.type->GetAllocator()->Free(aStackType.value);
+}
+
 RED4ext::ScriptInstance RTTIHelper::NewInstance(RED4ext::CBaseRTTIType* apType, sol::optional<sol::table> aProps, TiltedPhoques::Allocator* apAllocator) const
 {
     if (!m_pRtti)
@@ -864,6 +872,7 @@ sol::object RTTIHelper::NewInstance(RED4ext::CBaseRTTIType* apType, sol::optiona
     auto instance = Scripting::ToLua(lockedState, result);
 
     Scripting::DestructRED(result, true);
+    FreeNewStruct(result);
 
     if (aProps.has_value())
     {
@@ -914,6 +923,7 @@ sol::object RTTIHelper::NewHandle(RED4ext::CBaseRTTIType* apType, sol::optional<
     auto instance = Scripting::ToLua(lockedState, result);
 
     Scripting::DestructRED(result, true);
+    FreeNewStruct(result);
 
     if (aProps.has_value())
     {

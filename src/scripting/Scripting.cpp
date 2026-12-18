@@ -1034,7 +1034,10 @@ void Scripting::DestructRED(const RED4ext::CStackType& aStackType, bool aOwned)
 
 bool Scripting::IsConvertedByCopying(RED4ext::CBaseRTTIType* aType)
 {
-    if (aType == s_stringType)
+    // A Variant's copy holds its own memory or reference too.
+    static RTTILocator s_variantType{RED4ext::FNV1a64("Variant")};
+
+    if (aType == s_stringType || aType == s_variantType)
     {
         return true;
     }
